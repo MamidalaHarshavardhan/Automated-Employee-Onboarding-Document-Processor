@@ -1,0 +1,115 @@
+PROJECT MODULES AND DEPENDENCIES
+================================
+
+This file summarizes the main modules and tools used by the Automated Employee
+Onboarding Document Processor and why each is included.
+
+APPLICATION STARTUP
+-------------------
+run.py
+  Creates the Flask application and starts the local development server.
+
+onboarding/__init__.py
+  Builds and configures the app, including sessions, access controls, CSRF
+  protection, security headers, upload limits, storage and error handling.
+
+APPLICATION MODULES
+-------------------
+onboarding/models.py
+  Defines employee, row and validation data structures used across processing.
+
+onboarding/reader.py
+  Reads CSV and XLSX uploads with size and content checks.
+
+onboarding/validation.py
+  Normalizes and validates employee fields, dates and duplicate IDs.
+
+onboarding/letters.py
+  Checks letter-template placeholders and inserts employee values.
+
+onboarding/jobs.py
+  Stores and manages private batches, ownership, expiry, generation claims,
+  deletion and cleanup.
+
+onboarding/generation.py
+  Creates personalized text letters, processing reports and ZIP downloads.
+
+onboarding/reports.py
+  Writes TXT and JSON reports and formats private server error logs.
+
+onboarding/routes.py
+  Handles uploads, review, confirmation, generation and authorized downloads.
+
+onboarding/catalog.py
+  Builds compact batch summaries and implements batch search, filtering and
+  sorting.
+
+onboarding/workspace.py
+  Serves the overview, batch library, activity inbox, settings and resources.
+
+onboarding/analytics.py
+  Calculates analytics periods, counts, comparisons, coverage and KPIs.
+
+onboarding/analytics_web.py
+  Serves analytics pages and exports reports as JSON, CSV and XLSX.
+
+onboarding/history.py
+  Maintains the private SQLite analytics archive, schema and retention window.
+
+USER INTERFACE
+--------------
+onboarding/templates/
+  HTML pages rendered with Flask/Jinja for upload, review, results, analytics,
+  settings and other screens.
+
+onboarding/static/
+  CSS, vanilla JavaScript, SVG icons and the locally hosted Chart.js library.
+  JavaScript enhances forms and charts without being required for core forms.
+
+PYTHON PACKAGES
+---------------
+The pinned direct dependencies are listed in requirements.txt.
+
+Flask 3.1.3
+  Provides the web application, routing, sessions and HTML rendering.
+
+Werkzeug 3.1.9
+  Provides HTTP utilities and safe file-serving helpers used by the web app.
+
+openpyxl 3.1.5
+  Reads Excel workbooks and creates XLSX analytics exports.
+
+defusedxml 0.7.1
+  Adds defensive XML parsing support for spreadsheet processing.
+
+pytest 9.2.0
+  Runs the automated application and processing tests.
+
+Gunicorn 27.0.1
+  Production WSGI server for Unix-like deployments; it is excluded on Windows.
+
+OPTIONAL DEVELOPMENT TOOLS
+--------------------------
+Listed in requirements-dev.txt; these are not required to run the application.
+
+Ruff
+  Checks code style and common lint issues.
+
+ty
+  Checks Python types.
+
+Playwright
+  Runs browser-based smoke and UI checks.
+
+check-jsonschema
+  Validates deployment configuration against a JSON schema.
+
+PYTHON STANDARD LIBRARY AND OTHER COMPONENTS
+---------------------------------------------
+The project also uses Python's built-in libraries for CSV and date handling,
+file paths, temporary files, logging, UUIDs, ZIP archives and SQLite. These do
+not need separate package installation.
+
+Chart.js is a vendored JavaScript library used to draw analytics charts; it is
+served locally rather than loaded from a CDN. HTML, CSS and vanilla JavaScript
+provide the rest of the interface.
